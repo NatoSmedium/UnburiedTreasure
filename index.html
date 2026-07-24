@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unburied Treasure — Life Stories · History · Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Source+Serif+4:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment: #FAEEDA;
+    --amber: #EF9F27;
+    --tobacco: #412402;
+    --gold: #FAC775;
+    --navy: #1F2E4D;
+    --ink: #2A1601;
+    --sediment: #8B5E34;
+    --line: rgba(65,36,2,0.14);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Source Serif 4', serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3, .display{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .label{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sediment);
+  }
+
+  a{ color: inherit; }
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position: sticky;
+    top:0;
+    z-index: 30;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 12px 6vw;
+    background: rgba(250,238,218,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand img{ height: 46px; width:auto; display:block; }
+  nav.links{ display:flex; align-items:center; gap: 28px; }
+  nav.links a{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--tobacco);
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  nav.links a:hover{ opacity: 1; }
+  nav.links a.cta{
+    background: var(--amber);
+    color: var(--tobacco);
+    padding: 9px 16px;
+    border-radius: 3px;
+    opacity: 1;
+  }
+  nav.links a.cta:hover{ background: var(--gold); }
+  @media (max-width: 760px){ nav.links a:not(.cta){ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background: radial-gradient(120% 140% at 30% 20%, #5a3105 0%, var(--tobacco) 55%, #2c1701 100%);
+    color: var(--parchment);
+    padding: 8vh 6vw 9vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    justify-items: center;
+    text-align: center;
+  }
+  .hero img.hero-logo{
+    width: 260px;
+    max-width: 70vw;
+    height: auto;
+    margin-bottom: 6px;
+    border-radius: 50%;
+  }
+  .hero h1{
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    max-width: 16ch;
+    color: var(--parchment);
+  }
+  .hero .lede{
+    margin-top: 10px;
+    max-width: 52ch;
+    font-size: 1.1rem;
+    color: rgba(250,238,218,0.88);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+  }
+  .cta-row{ margin-top: 30px; display:flex; gap:18px; flex-wrap: wrap; justify-content:center; }
+  .btn{
+    display:inline-block;
+    padding: 13px 26px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn.primary{ background: var(--amber); color: var(--tobacco); }
+  .btn.primary:hover{ background: var(--gold); transform: translateY(-1px); }
+  .btn.ghost{ border: 1px solid rgba(250,238,218,0.4); color: var(--parchment); }
+  .btn.ghost:hover{ border-color: var(--gold); color: var(--gold); }
+
+  /* ---------- Section shell ---------- */
+  section{ padding: 9vh 6vw; }
+  .section-head{ max-width: 640px; margin: 0 auto 48px; text-align:center; }
+  .section-head .label{ margin-bottom: 14px; display:block; }
+  .section-head h2{ font-size: clamp(1.6rem, 3.2vw, 2.3rem); }
+  .section-head p{ margin-top: 14px; }
+
+  /* ---------- Origin / mission ---------- */
+  .origin{ background: var(--parchment); }
+  .mission-copy{ max-width: 720px; margin: 0 auto; }
+  .mission-copy p{ font-size: 1.12rem; margin: 0 0 1.3em 0; color: var(--ink); }
+  .mission-copy p:first-child{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--tobacco);
+    text-align: center;
+  }
+
+  .strata-divider{
+    height: 54px;
+    background: linear-gradient(to right, var(--parchment), var(--gold) 35%, var(--amber) 65%, var(--tobacco));
+    position: relative;
+  }
+
+  /* ---------- Interviews ---------- */
+  .interviews{ background: var(--tobacco); color: var(--parchment); }
+  .interviews .section-head .label{ color: var(--gold); }
+  .interviews .section-head p{ color: rgba(250,238,218,0.75); }
+
+  .video-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .video-card{
+    background: rgba(250,238,218,0.05);
+    border: 1px solid rgba(250,238,218,0.14);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .video-card:hover{ border-color: var(--gold); transform: translateY(-3px); }
+  .video-thumb{
+    aspect-ratio: 9/16;
+    background: linear-gradient(160deg, #5a3105, var(--tobacco));
+    display:flex; align-items:center; justify-content:center;
+    position: relative;
+  }
+  .video-thumb .play{
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .video-thumb .play::after{
+    content:''; border-left: 9px solid var(--gold);
+    border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+    margin-left: 3px;
+  }
+  .video-meta{ padding: 13px 15px 16px; }
+  .video-meta .v-title{ font-family:'Fraunces', serif; font-size: 0.98rem; margin-bottom: 3px; }
+  .video-meta .v-sub{ font-family:'IBM Plex Mono', monospace; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); opacity: 0.8; }
+
+  .socials-row{ margin-top: 40px; display:flex; gap: 16px; flex-wrap: wrap; justify-content:center; }
+  .social-pill{
+    padding: 10px 20px; border: 1px solid rgba(250,238,218,0.3); border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; color: var(--parchment); transition: background 0.2s, color 0.2s;
+  }
+  .social-pill:hover{ background: var(--gold); color: var(--tobacco); }
+
+  /* ---------- Writing ---------- */
+  .writing{ background: var(--parchment); }
+  .writing-list{ border-top: 1px solid var(--line); max-width: 820px; margin: 0 auto; }
+  .writing-item{
+    display:grid; grid-template-columns: 70px 1fr 110px; gap: 20px; align-items: baseline;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+  }
+  .writing-item .w-num{ font-family:'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--sediment); }
+  .writing-item .w-title{ font-family:'Fraunces', serif; font-size: 1.15rem; }
+  .writing-item .w-title .w-dek{ display:block; font-family: 'Source Serif 4', serif; font-size: 0.9rem; font-style: italic; color: var(--sediment); margin-top: 4px; }
+  .writing-item .w-status{ font-family:'IBM Plex Mono', monospace; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); text-align: right; }
+  @media (max-width: 600px){ .writing-item{ grid-template-columns: 1fr; gap: 6px; } .writing-item .w-status{ text-align:left; } }
+
+  /* ---------- Nominate ---------- */
+  .nominate{ background: var(--navy); color: var(--parchment); }
+  .nominate .section-head .label{ color: var(--gold); }
+  .nominate .section-head p{ color: rgba(250,238,218,0.78); }
+
+  .form-shell{
+    max-width: 620px; margin: 0 auto;
+    background: rgba(250,238,218,0.04);
+    border: 1px solid rgba(250,238,218,0.16);
+    border-radius: 6px;
+    padding: 36px;
+  }
+  @media (max-width: 600px){ .form-shell{ padding: 24px 20px; } }
+
+  .field{ margin-bottom: 20px; }
+  .field label{
+    display:block; font-family:'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+  }
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field input[type="number"], .field textarea{
+    width: 100%; padding: 12px 14px; border-radius: 3px;
+    border: 1px solid rgba(250,238,218,0.25);
+    background: rgba(250,238,218,0.06);
+    color: var(--parchment);
+    font-family: 'Source Serif 4', serif; font-size: 1rem;
+  }
+  .field input::placeholder, .field textarea::placeholder{ color: rgba(250,238,218,0.4); }
+  .field input:focus, .field textarea:focus{ outline: none; border-color: var(--gold); background: rgba(250,238,218,0.1); }
+  .field textarea{ min-height: 110px; resize: vertical; }
+
+  .checkbox-row{
+    display:flex; align-items:center; gap: 10px;
+    margin-bottom: 26px; padding: 12px 14px;
+    background: rgba(250,238,218,0.05);
+    border: 1px solid rgba(250,238,218,0.14);
+    border-radius: 3px;
+  }
+  .checkbox-row input[type="checkbox"]{ width: 18px; height: 18px; accent-color: var(--gold); flex-shrink:0; }
+  .checkbox-row label{ font-family:'Source Serif 4', serif; font-size: 0.96rem; color: var(--parchment); margin:0; text-transform:none; letter-spacing:0; }
+
+  .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  @media (max-width: 560px){ .two-col{ grid-template-columns: 1fr; } }
+
+  .submit-btn{
+    width: 100%; padding: 15px; border: none; border-radius: 3px;
+    background: var(--amber); color: var(--tobacco);
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .submit-btn:hover{ background: var(--gold); }
+
+  .form-note{ margin-top: 16px; font-size: 0.85rem; color: rgba(250,238,218,0.6); text-align:center; }
+
+  .success-msg{
+    display:none; text-align:center; padding: 40px 20px;
+  }
+  .success-msg.show{ display:block; }
+  .success-msg .display{ font-size: 1.6rem; color: var(--gold); margin-bottom: 10px; }
+  .success-msg p{ color: rgba(250,238,218,0.8); max-width: 46ch; margin: 0 auto; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background: var(--tobacco); color: rgba(250,238,218,0.6);
+    padding: 42px 6vw 28px;
+    display:flex; flex-wrap: wrap; gap: 20px; align-items:center; justify-content: space-between;
+    border-top: 1px solid rgba(250,238,218,0.1);
+  }
+  footer .f-word{ font-family:'Fraunces', serif; color: var(--parchment); font-size: 1rem; }
+  footer .f-links{ display:flex; gap: 20px; font-family:'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  footer .f-links a{ text-decoration:none; color: rgba(250,238,218,0.7); }
+  footer .f-links a:hover{ color: var(--gold); }
+
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } *{ transition: none !important; } }
+</style>
+</head>
+<body>
+
+  <header class="site">
+    <div class="brand">
+      <img src="assets/logo.png" alt="Unburied Treasure">
+    </div>
+    <nav class="links">
+      <a href="#origin">Origin</a>
+      <a href="#interviews">Interviews</a>
+      <a href="#writing">Writing</a>
+      <a href="#nominate" class="cta">Nominate</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img class="hero-logo" src="assets/logo.png" alt="Unburied Treasure — History, Life Stories, Legacy">
+    <h1>Every life is a story worth digging up.</h1>
+    <p class="lede">It started with a meal — my grandmother's voice, telling stories the way she always had. We sit with the people our culture is too quick to set aside, and we listen long enough to get it in their own words.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#nominate">Nominate a treasure</a>
+      <a class="btn ghost" href="#interviews">Watch the interviews</a>
+    </div>
+  </section>
+
+  <section class="origin" id="origin">
+    <div class="section-head">
+      <span class="label">The Origin</span>
+      <h2>This began with a meal.</h2>
+    </div>
+    <div class="mission-copy">
+      <p>My grandmother, telling stories the way she always had — unhurried, half-laughing, the details a little different each time. I remember thinking: my kids should hear this in her own voice, not mine retelling it secondhand, years from now, getting it wrong.</p>
+      <p>That thought became Unburied Treasure. We sit with people — the old, the veteran, the ones facing the end of life — and we listen, the way you'd listen at a kitchen table. Not for a headline. Just because a life, told in someone's own words, is a kind of inheritance. And too often, we let it go unrecorded until it's too late to ask.</p>
+    </div>
+  </section>
+
+  <div class="strata-divider"></div>
+
+  <section class="interviews" id="interviews">
+    <div class="section-head">
+      <span class="label">The Interviews</span>
+      <h2>Conversations, kept in their own words.</h2>
+      <p>Short-form video, built for YouTube Shorts and Facebook. Each one is a single sitting, lightly edited, mostly just listening.</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card"><div class="video-thumb"><div class="play"></div></div><div class="video-meta"><div class="v-title">Add your first interview</div><div class="v-sub">YouTube link pending</div></div></div>
+      <div class="video-card"><div class="video-thumb"><div class="play"></div></div><div class="video-meta"><div class="v-title">Add your second interview</div><div class="v-sub">YouTube link pending</div></div></div>
+      <div class="video-card"><div class="video-thumb"><div class="play"></div></div><div class="video-meta"><div class="v-title">Add your third interview</div><div class="v-sub">YouTube link pending</div></div></div>
+      <div class="video-card"><div class="video-thumb"><div class="play"></div></div><div class="video-meta"><div class="v-title">Add your fourth interview</div><div class="v-sub">YouTube link pending</div></div></div>
+    </div>
+    <div class="socials-row">
+      <a class="social-pill" href="#">YouTube channel →</a>
+      <a class="social-pill" href="#">Facebook page →</a>
+    </div>
+  </section>
+
+  <section class="writing" id="writing">
+    <div class="section-head">
+      <span class="label">The Writing</span>
+      <h2>Essays and field notes.</h2>
+    </div>
+    <div class="writing-list">
+      <div class="writing-item">
+        <div class="w-num">01</div>
+        <div class="w-title">Add your first piece<span class="w-dek">A short line describing what it's about.</span></div>
+        <div class="w-status">Draft</div>
+      </div>
+      <div class="writing-item">
+        <div class="w-num">02</div>
+        <div class="w-title">Add your second piece<span class="w-dek">A short line describing what it's about.</span></div>
+        <div class="w-status">Draft</div>
+      </div>
+      <div class="writing-item">
+        <div class="w-num">03</div>
+        <div class="w-title">Add your third piece<span class="w-dek">A short line describing what it's about.</span></div>
+        <div class="w-status">Draft</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nominate" id="nominate">
+    <div class="section-head">
+      <span class="label">Nominate a Treasure</span>
+      <h2>Know someone whose story shouldn't wait?</h2>
+      <p>Tell us about them. A grandparent, a veteran, a neighbor who's lived more than most — we'll reach out about sitting down together.</p>
+    </div>
+
+    <div class="form-shell" id="formShell">
+      <form id="nominateForm" action="https://formspree.io/f/xnjevaoa" method="POST">
+        <input type="hidden" name="_subject" id="formSubject" value="New treasure nomination">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="selfNominate" name="selfNominate">
+          <label for="selfNominate">I'm nominating myself</label>
+        </div>
+
+        <div class="field" id="nomineeNameField">
+          <label for="nomineeName">Nominee's name</label>
+          <input type="text" id="nomineeName" name="nomineeName" placeholder="Full name" required>
+        </div>
+
+        <div class="field">
+          <label for="nomineeAge">Nominee's age</label>
+          <input type="number" id="nomineeAge" name="nomineeAge" placeholder="e.g. 82" min="0" max="120">
+        </div>
+
+        <div class="field">
+          <label for="reason">Why should we talk to them?</label>
+          <textarea id="reason" name="reason" placeholder="A few sentences about their story, what they lived through, or why it matters." required></textarea>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="yourName" id="yourNameLabel">Your name</label>
+            <input type="text" id="yourName" name="yourName" placeholder="Full name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="(555) 555-5555">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit nomination</button>
+        <div class="form-note">We'll be in touch by email once we've had a chance to read it over.</div>
+      </form>
+
+      <div class="success-msg" id="successMsg">
+        <div class="display">Got it.</div>
+        <p>Thank you for the nomination — we'll be in touch soon to talk next steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-word">Unburied Treasure</div>
+    <div class="f-links">
+      <a href="#origin">Origin</a>
+      <a href="#interviews">Interviews</a>
+      <a href="#writing">Writing</a>
+      <a href="#nominate">Nominate</a>
+    </div>
+    <div class="label" style="color:rgba(250,238,218,0.4);">© 2026 Unburied Treasure</div>
+  </footer>
+
+<script>
+  const selfCheckbox = document.getElementById('selfNominate');
+  const nomineeNameField = document.getElementById('nomineeNameField');
+  const nomineeNameInput = document.getElementById('nomineeName');
+  const yourNameInput = document.getElementById('yourName');
+  const yourNameLabel = document.getElementById('yourNameLabel');
+
+  selfCheckbox.addEventListener('change', () => {
+    if (selfCheckbox.checked) {
+      nomineeNameField.style.display = 'none';
+      nomineeNameInput.required = false;
+      yourNameLabel.textContent = 'Your name';
+    } else {
+      nomineeNameField.style.display = 'block';
+      nomineeNameInput.required = true;
+    }
+  });
+
+  const form = document.getElementById('nominateForm');
+  const successMsg = document.getElementById('successMsg');
+  const submitBtn = form.querySelector('.submit-btn');
+
+  // Build a friendly subject line and a normalized "nominee name" field
+  // before Formspree sees the data, so the email you receive is easy to scan.
+  function syncHiddenFields() {
+    const isSelf = selfCheckbox.checked;
+    const nomineeName = isSelf ? yourNameInput.value : nomineeNameInput.value;
+    document.getElementById('formSubject').value = `New treasure nomination: ${nomineeName || 'unnamed'}`;
+    if (isSelf) {
+      // Ensure Formspree still receives a nomineeName value even though the field is hidden.
+      nomineeNameInput.value = yourNameInput.value;
+    }
+  }
+
+  let errorEl = document.getElementById('formError');
+  if (!errorEl) {
+    errorEl = document.createElement('div');
+    errorEl.id = 'formError';
+    errorEl.className = 'form-note';
+    errorEl.style.color = '#ffb3b3';
+    errorEl.style.display = 'none';
+    form.appendChild(errorEl);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    syncHiddenFields();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    errorEl.style.display = 'none';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.style.display = 'none';
+        successMsg.classList.add('show');
+      } else {
+        const data = await response.json().catch(() => null);
+        const message = data && data.errors
+          ? data.errors.map(err => err.message).join(', ')
+          : 'Something went wrong submitting the form. Please try again in a moment.';
+        errorEl.textContent = message;
+        errorEl.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit nomination';
+      }
+    } catch (err) {
+      errorEl.textContent = 'Something went wrong submitting the form. Please check your connection and try again.';
+      errorEl.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit nomination';
+    }
+  });
+</script>
+
+</body>
+</html>
